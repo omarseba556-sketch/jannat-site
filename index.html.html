@@ -1,0 +1,281 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jannat.com</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background-image: linear-gradient(rgba(43, 25, 32, 0.55), rgba(43, 25, 32, 0.65)), url("bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #3b232c;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 90px;
+    }
+    .box {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .site-badge {
+      display: inline-block;
+      background: #ffe6ee;
+      color: #d4386c;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .center { text-align: center; }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #f2bfd0;
+      font-size: 16px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    button {
+      background: #e84a7f;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+    }
+    button:hover { background: #d4386c; }
+    .error { color: #c62828; font-size: 13px; margin-top: 8px; min-height: 18px; }
+    .hidden { display: none; }
+    .msg-card {
+      background: #fff4f8;
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 110px;
+      line-height: 1.8;
+      font-size: 16px;
+      white-space: pre-line;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .days-banner {
+      background: #ffeef4;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .days-banner strong {
+      font-size: 28px;
+      color: #d4386c;
+      display: block;
+    }
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 20px;
+    }
+    .time-cell {
+      background: #fff4f8;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .time-cell strong { display: block; font-size: 18px; color: #d4386c; }
+    .time-cell span { font-size: 12px; }
+    .milestone {
+      background: #ffffff;
+      border: 1px solid #f3dce4;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .milestone img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .milestone .caption {
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .player {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 430px;
+      background: #2b1920;
+      color: #fff;
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .player button { width: auto; padding: 8px 14px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الباسورد -->
+  <div id="lockScreen" class="box center">
+    <div class="site-badge">Jannat.com</div>
+    <h2>اكتب كلمة السر</h2>
+    <p>عشان تفتح الصفحة</p>
+    <input type="password" id="passInput" placeholder="كلمة السر" />
+    <button onclick="unlock()">فتح</button>
+    <div id="errMsg" class="error"></div>
+  </div>
+
+  <!-- محتوى الصفحة -->
+  <div id="mainContent" class="box hidden">
+    <div class="center">
+      <div class="site-badge">Jannat.com</div>
+    </div>
+
+    <div id="typewriter" class="msg-card"></div>
+
+    <h3 class="center">من أول كلام مابينا (17/8/2026)</h3>
+    <div id="daysBox" class="days-banner"></div>
+    <div id="counter" class="counter-grid"></div>
+
+    <!-- صورة 1 -->
+    <div class="milestone">
+      <img src="1.jpg" alt="صورة 1" />
+      <div class="caption">أول ورد مابينا</div>
+    </div>
+
+    <!-- صورة 2 -->
+    <div class="milestone">
+      <img src="2.jpg" alt="صورة 2" />
+      <div class="caption">اول خاتم اجيبو ليكي هبدلو ب دهب ان شاء الله ي بنوتي 🥺</div>
+    </div>
+
+    <!-- صورة 3 -->
+    <div class="milestone">
+      <img src="3.jpg" alt="صورة 3" />
+      <div class="caption">والنضاره هتأكل منك حته ي بنوتي بجد 🤗</div>
+    </div>
+
+    <!-- صورة 4 -->
+    <div class="milestone">
+      <img src="4.jpg" alt="صورة 4" />
+      <div class="caption">عايزك تعرفي بجد اني مليش غيرك ي بنوتي 🥺</div>
+    </div>
+
+    <!-- صورة 5 -->
+    <div class="milestone">
+      <img src="5.jpg" alt="صورة 5" />
+      <div class="caption">كانت مفاجأة حلوه منك ي احلي بنوته في الدنيا 🫶😚</div>
+    </div>
+  </div>
+
+  <!-- مشغل الصوت -->
+  <div class="player">
+    <span id="trackTitle">موسيقى الخلفية</span>
+    <button id="playBtn" onclick="toggleAudio()">تشغيل</button>
+    <audio id="bgAudio" loop>
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <script>
+    const CORRECT_PASS = "1792007";
+    const START_DATE = new Date(2026, 7, 17, 0, 0, 0); // الشهر 7 = أغسطس (8)
+    const LETTER_TEXT = "بحبك ي اجمل بنوته في الدنيا انتي الي اديتي ل حياتي معانا انا مليش غيرك ي بنوتي 🥺🫶";
+
+    let counterInterval = null;
+
+    function unlock() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === CORRECT_PASS) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+        startTyping();
+        startCounterLoop();
+      } else {
+        document.getElementById("errMsg").textContent = "كلمة السر غلط، جرّب تاني";
+      }
+    }
+
+    let i = 0;
+    function startTyping() {
+      const el = document.getElementById("typewriter");
+      el.textContent = "";
+      i = 0;
+      const timer = setInterval(() => {
+        el.textContent += LETTER_TEXT.charAt(i);
+        i++;
+        if (i >= LETTER_TEXT.length) clearInterval(timer);
+      }, 50);
+    }
+
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = now.getTime() - START_DATE.getTime();
+      let diff = Math.max(0, Math.floor(diffMs / 1000));
+
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const mins = Math.floor(diff / 60);
+      const secs = diff % 60;
+
+      document.getElementById("daysBox").innerHTML = `
+        <strong>${days}</strong>
+        <span>يوم لحد دلوقتي</span>
+      `;
+
+      document.getElementById("counter").innerHTML = `
+        <div class="time-cell"><strong>${String(hours).padStart(2, "0")}</strong><span>ساعة</span></div>
+        <div class="time-cell"><strong>${String(mins).padStart(2, "0")}</strong><span>دقيقة</span></div>
+        <div class="time-cell"><strong>${String(secs).padStart(2, "0")}</strong><span>ثانية</span></div>
+      `;
+    }
+
+    function startCounterLoop() {
+      updateCounter();
+      if (counterInterval) clearInterval(counterInterval);
+      counterInterval = setInterval(updateCounter, 1000);
+    }
+
+    function toggleAudio() {
+      const audio = document.getElementById("bgAudio");
+      const btn = document.getElementById("playBtn");
+      if (audio.paused) {
+        audio.play().then(() => { btn.textContent = "إيقاف"; }).catch(() => {
+          btn.textContent = "لا يوجد ملف";
+        });
+      } else {
+        audio.pause();
+        btn.textContent = "تشغيل";
+      }
+    }
+  </script>
+</body>
+</html>
